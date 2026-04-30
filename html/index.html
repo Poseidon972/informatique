@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<link rel="stylesheet" href="style2.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon Site HTML5</title>
+
+</head>
+
+<body>
+
+<h1>Bienvenue sur Mon Site Web</h1>
+<h2>DESNEL Ethan</h2>
+
+<section>
+<p>
+Je suis étudiant du lycée joseph gaillard  
+Ce site démontre l'utilisation du HTML5, du JavaScript et des API externes.
+</p>
+</section>
+
+<section>
+<h3>Image</h3>
+<img src="https://picsum.photos/400" alt="Image exemple">
+</section>
+
+<section>
+<h3>Vidéo</h3>
+<video controls>
+    <source src="SLAIXYZ edit.mp4" type="video/mp4">
+    Votre navigateur ne supporte pas la vidéo.
+</video>
+</section>
+
+<section>
+<h3>Date et Heure</h3>
+<p id="datetime"></p>
+</section>
+
+<section>
+<h3>Météo</h3>
+<div class="summaryContainerCompact-DS-EntryPoint1-1"><div id="OverviewCurrentTemperature" class="summaryLineGroupCompact-DS-EntryPoint1-1"><img width="72px" height="72px" title="Partiellement ensoleillé" src="https://assets.msn.com/weathermapdata/1/static/weather/Icons/taskbar_v10/Condition_Card/D200PartlySunnyV2.svg" class="summaryTemperatureIcon-DS-EntryPoint1-1"><a data-t="{&quot;n&quot;:&quot;TemperatureMapLink&quot;,&quot;a&quot;:&quot;click&quot;,&quot;b&quot;:1,&quot;c.hl&quot;:&quot;Temperature&quot;}" class="summaryTemperatureCompact-DS-EntryPoint1-1 summaryTemperatureHover-DS-EntryPoint1-1" href="https://www.msn.com/fr-fr/meteo/cartes/temperature/in-Fort-de-France,Martinique?loc=eyJsIjoiRm9ydC1kZS1GcmFuY2UiLCJyIjoiTWFydGluaXF1ZSIsImMiOiJNYXJ0aW5pcXVlIiwiaSI6Ik1RIiwiZyI6ImZyLWZyIiwieCI6Ii02MS4wODg4ODYyNjA5ODYzMyIsInkiOiIxNC41OTgwOTM5ODY1MTEyMyJ9&amp;weadegreetype=C&amp;ocid=winp2fp&amp;cvid=69a0614ad3b24ea489eb44d4fabdfc0e" title="29°C" target="_blank" tabindex="0" hasenterkeydown="1">29<span class="summaryTemperatureUnit-DS-EntryPoint1-1">°C</span></a><div class="summaryCaptionAndFeelLikeContainerCompact-DS-EntryPoint1-1" id="CurrentWeatherFeedback"><div class="summaryCaptionCompact-DS-EntryPoint1-1">Partiellement ensoleillé</div><a data-t="{&quot;n&quot;:&quot;TemperatureMapLink&quot;,&quot;a&quot;:&quot;click&quot;,&quot;b&quot;:1,&quot;c.hl&quot;:&quot;Temperature&quot;}" class="summaryFeelLikeContainerCompact-DS-EntryPoint1-1 detailItemGroupHover-DS-EntryPoint1-1" href="https://www.msn.com/fr-fr/meteo/cartes/temperature/in-Fort-de-France,Martinique?loc=eyJsIjoiRm9ydC1kZS1GcmFuY2UiLCJyIjoiTWFydGluaXF1ZSIsImMiOiJNYXJ0aW5pcXVlIiwiaSI6Ik1RIiwiZyI6ImZyLWZyIiwieCI6Ii02MS4wODg4ODYyNjA5ODYzMyIsInkiOiIxNC41OTgwOTM5ODY1MTEyMyJ9&amp;weadegreetype=C&amp;ocid=winp2fp&amp;cvid=69a0614ad3b24ea489eb44d4fabdfc0e" target="_blank" tabindex="0" hasenterkeydown="1"><div>Ressenti</div><div>‎32°</div></a></div><table class="newSummaryContainer-DS-EntryPoint1-1"></table></div><div id="CurrentWeatherSummary" class="summaryDescContainer-DS-EntryPoint1-1"><p class="summaryDescCompact-DS-EntryPoint1-1">Le ciel sera principalement ensoleillé.  Le temps sera humide, avec une température maximale de 30°.</p></div></div>
+</section>
+
+<section>
+<h3>Taux de Conversion EUR → USD</h3>
+<p id="currency"></p>
+</section>
+
+<section>
+<button onclick="location.href='jeu.html'">
+    Jouer au jeu de la dichotomie
+</button>
+</section>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Jeu de la Dichotomie</title>
+
+</head>
+
+<body>
+
+<h1>Jeu de la Dichotomie</h1>
+<p>Trouvez le nombre mystère entre 0 et 100</p>
+
+<input type="range" min="0" max="100" value="50" id="slider">
+<p>Valeur : <span id="value">50</span></p>
+
+<button onclick="verifier()">Valider</button>
+<p id="result"></p>
+
+<br><br>
+<button onclick="location.href='index.html'">Retour</button>
+
+<script src="script1.js"></script>
+</body>
+</html>

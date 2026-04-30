@@ -1,0 +1,66 @@
+<script>
+// Remplissage du formulaire avec les détails de l'étudiant
+var url_string = window.location;
+var url = new URL(url_string);
+var id = url.searchParams.get("id");
+
+if (id !== null) {
+    var req = new XMLHttpRequest();
+    var url_api = ' http://192.168.1.224/ciel2027/api/etudiant/{id}' + id;
+    req.open("GET",' http://192.168.1.224/ciel2027/update_etudiant.html?id= ', true); // Modification de l'URL ici
+    req.setRequestHeader('Content-Type', 'application/json');
+    req.send();
+    req.onload = function () {
+        var json = JSON.parse(req. responseText);
+        console. log(json);
+        document.getElementById("nom").value = json["nom"];
+        document.getElementById("prenom").value = json["prenom"];
+        document.getElementById("email").value = json["email"];
+        document.getElementById("telephone").value = json["telephone"];
+        };
+    }
+
+function updateEtudiant() {
+var json = {};
+json ["nom"] = document.getElementById("nom").value;
+json ["prenom"] = document.getElementById("prenom").value;
+json["email"] = document.getElementById("email").value;
+
+var req = new XMLHttpRequest();
+var url_api = ' http://192.168.1.224/ciel2027/api/etudiant/{id}' + id;
+req.open("PUT", url_api, true);
+req. setRequestHeader('Content-Type', 'application/json');
+req.send(JSON.stringify(json));
+req.onload = function () {
+var json = JSON.parse(req.responseText);
+console. log(json);
+window.open('./index.html', '_self');
+};
+}
+
+function deleteEtudiant() {
+// Affiche une boîte de dialogue de confirmation
+var confirmation = confirm("Êtes-vous sûr de vouloir supprimer cet étudiant ?");
+// Vérifie si l'utilisateur a appuyé sur le bouton "OK"
+if (confirmation) {
+// Si l'utilisateur a confirmé, effectuez l'action
+var req = new XMLHttpRequest();
+var url_api = ' http://192.168.1.224/ciel2027/api/etudiant/{id}' + id;
+req.open("DELETE", url_api, true);
+req. setRequestHeader('Content-Type', 'application/json' );
+req.send ();
+req.onload = function () {
+var json = JSON.parse(req. responseText);
+console. log(json);
+window.open('./index.html', '_self');
+};
+}
+}
+</script>
+<button type="button" class="btn btn-warning" onclick="updateEtudiant()">
+    Enregistrer
+</button>
+
+<button type="button" class="btn btn-danger" onclick="deleteEtudiant()">
+    Supprimer l'étudiant
+</button>
